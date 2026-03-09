@@ -1,0 +1,29 @@
+## Python
+__pycache__/
+*.py[cod]
+*.pyd
+.Python
+
+## Virtual environments
+.venv/
+venv/
+env/
+.env/
+
+## Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+
+## Local artifacts / outputs
+out/
+*.log
+*.pkl
+
+## CIFAR-10 batches (downloaded locally)
+data
+
+## OS/editor noise
+.DS_Store

@@ -1,0 +1,10 @@
+#!/bin/sh
+
+ROOT_DIR=/app/blis
+
+export VIRTUAL_ENV="${ROOT_DIR}/venv"
+export PATH="$VIRTUAL_ENV/bin:$PATH"
+export PYTHONPATH="$VIRTUAL_ENV/lib/python3.12/site-packages:$PYTHONPATH"
+
+python3 "$@"
+
