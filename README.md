@@ -1,4 +1,4 @@
-# Challenge Chimera: Practical Backend-Disagreement Attacks
+# Chimera: Backend-Disagreement Attacks
 
 This repository implements a *chimera* generator: given a valid CIFAR-10 image (8-bit / 1⁄255-quantized), it searches for a nearby image that yields **different top-1 predictions under different BLAS backends** (BLIS vs OpenBLAS). Practically, it crafts inputs that sit extremely close to a decision boundary so that tiny floating-point/kernel differences flip the argmax.
 

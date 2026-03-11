@@ -4,10 +4,10 @@
     "dockerfile": "Dockerfile",
     "context": "..",
     "args": {
-      "MAX_JOBS": "8"
+      "MAX_JOBS": "16"
     }
   },
-  "remoteUser": "vscode",
+  "remoteUser": "ubuntu",
   "updateRemoteUserUID": true,
   "workspaceFolder": "/workspaces/chimera",
   "customizations": {

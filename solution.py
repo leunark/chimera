@@ -22,8 +22,8 @@ logging.basicConfig(
     level=logging.INFO,
     format="[%(asctime)s]>  %(message)s",
     datefmt="%H:%M:%S",
-    filename="submission.log",  # file instead of terminal
-    filemode="w",  # "w" to overwrite each run
+    #filename="submission.log",  # file instead of terminal
+    #filemode="w",  # "w" to overwrite each run
 )
 logger = logging.getLogger(__name__)
 

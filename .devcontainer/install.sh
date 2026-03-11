@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -euo pipefail
+
 if [[ "$1" != "openblas" && "$1" != "blis" ]]; then
   echo "Error: First argument must be 'openblas' or 'blis'"
   exit 1
@@ -11,7 +13,7 @@ ROOT_DIR=$(pwd)
 
 export VIRTUAL_ENV="${ROOT_DIR}/venv"
 export PATH="$VIRTUAL_ENV/bin:$PATH"
-export PYTHONPATH="$VIRTUAL_ENV/lib/python3.12/site-packages:$PYTHONPATH"
+export PYTHONPATH="$VIRTUAL_ENV/lib/python3.12/site-packages:${PYTHONPATH:-}"
 
 echo "*****************************"
 echo "Install dependencies with pip"
@@ -22,18 +24,8 @@ echo "************************"
 echo "Download pytorch sources"
 echo "************************"
 cd ${ROOT_DIR}
-git clone https://github.com/pytorch/pytorch
+git clone --depth 1 --branch v2.5.1 https://github.com/pytorch/pytorch
 cd ${ROOT_DIR}/pytorch
-git checkout v2.5.1
-git submodule update --init --recursive
-
-echo "********************"
-echo "Download torchvision"
-echo "********************"
-cd ${ROOT_DIR}
-git clone https://github.com/pytorch/vision
-cd ${ROOT_DIR}/vision
-git checkout v0.20.1
 git submodule update --init --recursive
 
 JOBS="${MAX_JOBS:-256}"
@@ -52,11 +44,6 @@ if [[ "$1" == "openblas" ]]; then
     cd ${ROOT_DIR}/pytorch
     BUILD_TEST=0 BLAS=OpenBLAS python3 setup.py develop
 
-    echo "*******************"
-    echo "Install torchvision"
-    echo "*******************"
-    cd ${ROOT_DIR}/vision
-    python3 setup.py develop
 else
     echo "*********************"
     echo "Download BLIS sources"
@@ -80,12 +67,8 @@ else
     BUILD_TEST=0 BLAS=BLIS python3 setup.py develop
 fi
 
-cd ${ROOT_DIR}/vision
-python3 setup.py develop
-
 #if [[ "$1" == "openblas" ]]; then
 #    rm -r ${ROOT_DIR}/OpenBLAS
 #else
 #    rm -r ${ROOT_DIR}/blis
 #fi
-

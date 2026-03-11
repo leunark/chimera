@@ -17,7 +17,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Base Python packages mirroring the runtime environment used by solution.py.
 RUN python3 -m pip install --no-cache-dir --break-system-packages \
-    torch==2.9.0 \
+    --extra-index-url https://download.pytorch.org/whl/cpu \
+    torch==2.5.1 \
     opencv-python \
     pillow \
     numpy \
@@ -35,21 +36,11 @@ COPY .devcontainer/python-openblas /usr/bin/python-openblas
 COPY .devcontainer/python-blis /usr/bin/python-blis
 
 # Build the backend stacks using the provided scripts (takes a long time).
-RUN cd /app/blis && MAX_JOBS=${MAX_JOBS} bash install.sh blis
-RUN cd /app/openblas && MAX_JOBS=${MAX_JOBS} bash install.sh openblas
+RUN cd /app/blis && BLIS_HOME=/usr/local MAX_JOBS=${MAX_JOBS} bash install.sh blis
+RUN cd /app/openblas && OPENBLAS_HOME=/opt/OpenBLAS MAX_JOBS=${MAX_JOBS} bash install.sh openblas
 RUN ldconfig
 
 # Set permissions
 RUN chmod 0755 /usr/bin/python-blis /usr/bin/python-openblas
-
-# ---- Non-root devcontainer user ----
-# VS Code will optionally remap this user's UID/GID to match the host (updateRemoteUserUID)
-RUN useradd -m -s /bin/bash vscode \
- && echo "vscode ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/vscode \
- && chmod 0440 /etc/sudoers.d/vscode
-
-# Make sure typical devcontainer workspace path exists
-RUN mkdir -p /workspaces \
- && chown -R vscode:vscode /workspaces
 
 CMD ["/bin/bash"]
